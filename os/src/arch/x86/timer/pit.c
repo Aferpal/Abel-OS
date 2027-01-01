@@ -9,7 +9,7 @@ uint64_t pit_ticks_from_system_start = 0;
 static uint16_t current_interrupt_freq_hz = DEFAULT_PIT_INTERRUPT_FREQ_HZ; 
 
 static void
-pit_irq_handler(struct interrupt_frame* frame)
+pit_irq_handler(struct interrupt_frame* frame, void* ctx)
 {
     pit_ticks_from_system_start++;
 }
@@ -31,7 +31,7 @@ pit_init()
 
     config_pit_freq(current_interrupt_freq_hz);
 
-    register_irq_handler(IRQ_PIT, pit_irq_handler);
+    register_irq_handler(0, pit_irq_handler, 0);
 }
 
 void
