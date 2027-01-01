@@ -23,6 +23,10 @@ SECTIONS
     .rodata :
     {
         *(.rodata*)
+        . = ALIGN(8);
+        __driver_list_start = .;
+        *(.driver_list)
+        __driver_list_end = .;
     }
 
     .data :
