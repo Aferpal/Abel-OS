@@ -1,7 +1,6 @@
 #include "kernel/printk.h"
 #include "arch/arch_hal.h"
 #include "arch/userspace_hal.h"
-#include "drivers/keyboard.h"
 #include "kernel/interrupt/interrupts.h"
 #include "arch/x86/timer/pit.h"
 #include "kernel/input/input.h"
@@ -10,6 +9,7 @@
 #include "kernel/scheduler/proc.h"
 #include "kernel/syscall/syscall.h"
 #include "kernel/vmm/vmm.h"
+#include "kernel/devices/device.h"
 #include "stdint.h"
 
 void
@@ -169,7 +169,7 @@ kernel_main(struct boot_info* b)
 
 	pit_init();
 
-	ps2_keyboard_init();
+	init_device_subsystem();
 
 	arch_prepare_userspace();
 
