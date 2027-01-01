@@ -92,3 +92,18 @@ driver_try_match_device(struct device* dev)
 
     return 0;
 }
+
+extern struct driver* __driver_list_start[];
+extern struct driver* __driver_list_end[];
+
+uint32_t
+driver_subsystem_init()
+{
+    uint32_t n_drivers = __driver_list_end - __driver_list_start;
+
+    for (uint32_t i = 0; i < n_drivers; i++) {
+        driver_register(__driver_list_start[i]);
+    }
+    
+    return 0;
+}
