@@ -15,7 +15,7 @@ static pid_t last_pid;
 
 
 static void
-irq_handler(struct interrupt_frame* frame) 
+irq_handler(struct interrupt_frame* frame, void* ctx) 
 {
 	scheduler_tick();
 }
@@ -110,7 +110,7 @@ scheduler_start()
 	// perform special jump to first process
 	
 	// maybe try to free our mem page?
-	register_irq_post_routine(IRQ_PIT, irq_handler);
+	register_irq_post_routine(0, irq_handler, 0);
 	
 	arch_switch_context(&exit_helper, current);
 

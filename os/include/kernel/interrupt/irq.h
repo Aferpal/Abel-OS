@@ -5,16 +5,13 @@
 
 #define MAX_IRQ_NUMBER 16
 
-typedef enum irq_vector irq_vector_e;
+typedef uint32_t irq_vector_e;
 
-enum irq_vector{
-    IRQ_PIT,
-    IRQ_KEYBOARD
-};
+typedef void (*irq_handler_t)(struct interrupt_frame*, void* ctx); 
 
-void register_irq_handler(irq_vector_e, interrupt_handler_t);
+void register_irq_handler(irq_vector_e, irq_handler_t, void*);
 
-void register_irq_post_routine(irq_vector_e, interrupt_handler_t);
+void register_irq_post_routine(irq_vector_e, irq_handler_t, void*);
 
 void unregister_irq_handler(irq_vector_e);
 
